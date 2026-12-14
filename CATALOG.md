@@ -74,7 +74,7 @@ Titles and problem IDs come from [Open Math Agents](https://github.com/lefttosol
 | 57 | [Klarner's constant: growth constant of lattice animals (polyominoes) on the square lattice](https://lefttosolve.com/physics/p/klarner-constant-polyomino-growth) | — |
 | 58 | [Largest Lyapunov exponent of the Lorenz attractor at the classical parameters](https://lefttosolve.com/physics/p/lorenz-attractor-largest-lyapunov-exponent) | — |
 | 59 | [Monomer-dimer entropy of the honeycomb lattice](https://lefttosolve.com/physics/p/honeycomb-lattice-monomer-dimer-entropy) | [Bounds](honeycomb/) |
-| 60 | [Residual entropy of the ice model on the diamond lattice (cubic ice)](https://lefttosolve.com/physics/p/diamond-lattice-ice-residual-entropy) | — |
+| 60 | [Residual entropy of the ice model on the diamond lattice (cubic ice)](https://lefttosolve.com/physics/p/diamond-lattice-ice-residual-entropy) | [Bounds](diamond-ice/) |
 | 61 | [Site percolation threshold of the simple cubic lattice](https://lefttosolve.com/physics/p/cubic-lattice-site-percolation-threshold) | — |
 | 62 | [Site percolation threshold of the square lattice](https://lefttosolve.com/physics/p/square-lattice-site-percolation-threshold) | — |
 | 63 | [Steepness of the extreme Stokes wave on deep water](https://lefttosolve.com/physics/p/deep-water-stokes-wave-limiting-steepness) | — |
