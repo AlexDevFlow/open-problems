@@ -1,0 +1,6 @@
+removed=1 add<=0 min_rank=0 subsets=45 searched=0 nodes=0 counts: 0 45 0 0 0 0 0 0 0 0 0 0
+removed=2 add<=1 min_rank=0 subsets=990 searched=47 nodes=47 counts: 0 47 943 0 0 0 0 0 0 0 0 0
+removed=3 add<=2 min_rank=0 subsets=14190 searched=2020 nodes=2587 counts: 0 30 1990 12170 0 0 0 0 0 0 0 0
+removed=4 add<=3 min_rank=0 subsets=148995 searched=41269 nodes=129484 counts: 0 16 2346 38907 107726 0 0 0 0 0 0 0
+removed=5 add<=4 min_rank=0 subsets=1221759 searched=533050 nodes=6333915 counts: 0 2 2037 67297 463714 688709 0 0 0 0 0 0
+removed=6 add<=5 min_rank=0 subsets=8145060 searched=4888630 nodes=290371838 counts: 0 0 1236 82820 1062246 3742328 3256430 0 0 0 0 0

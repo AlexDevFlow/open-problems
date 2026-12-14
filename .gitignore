@@ -10,3 +10,7 @@ tmp/
 *.ir
 independent
 .proofcheck.*/
+/golay-five/inputs/
+/golay-five/edit
+*.zip
+/simplex-nine/Cases.lean

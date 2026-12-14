@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=27mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,lmodern}
+\usepackage[T1]{fontenc}
+\definecolor{blue}{HTML}{075D65}
+\definecolor{ink}{HTML}{15273B}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{blue}#1}\par\smallskip}
+\newcommand{\hd}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ph}{\lvert\Phi^+\rangle}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Om}{\Omega}
+\newcommand{\ellp}{\ell}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\color{ink}
+\hd{The Bell setting bound is sharp\\for finite-dimensional quantum correlations}
+\textbf{Theorem.} For integers $X,A,B\ge2$, put $N=A^X$ and $K=N-X(A-1)$.
+There is a quantum behavior with $X$ Alice settings and $K$ Bob settings, with
+$A$ and $B$ outcomes respectively, which is nonlocal but becomes local upon
+deletion of \emph{any} one Bob setting. Local dimension $N+2$ on each side suffices.
+
+This answers the question in Sections 2.2 and 11 of Zambrini Cruzeiro and Gisin [1].
+Their facets admit a two-qubit violation for all parameters. Mixing the violating
+point with a suitable local behavior then makes every Bob setting indispensable.
+We give both the short geometric argument and explicit local models for the deletions.
+
+\sect{1. Why a single quantum violation suffices}
+Work first with binary Bob. Let $F\ge0$ define a facet of the local polytope in
+the normalized nonsignalling affine space. Suppose that $F$ genuinely depends on
+each Bob setting. Let $P_0$ be a positive-weight average of all the saturating
+deterministic vertices. This point lies in the relative interior of the facet.
+
+After deleting any setting $y$, the projection of $P_0$ is in the relative interior
+of the smaller local polytope. Indeed, otherwise a proper supporting hyperplane
+through the projection would pull back to one containing the whole facet.
+Projection is onto the smaller local polytope because each deterministic strategy
+extends. The pulled-back face would therefore be proper and hence equal to the
+facet. This is impossible if changing the omitted answer alone can change $F$.
+
+Consequently, if $Q$ is quantum and $F(Q)<0$, then
+\[
+ P_\varepsilon=(1-\varepsilon)P_0+\varepsilon Q
+\]
+is nonlocal for every $0<\varepsilon\le1$, and all deletions are local simultaneously
+for small enough $\varepsilon$, by finiteness. This mixture is quantum by a shared
+classical flag. Extra Bob outcomes can have zero effects. Grouping all nonzero
+outcomes together preserves locality, so the binary violation suffices for every $B$.
+
+\sect{2. Common two-qubit experiment}
+Take $\Ph=(|00\rangle+|11\rangle)/\sqrt2$. Write $Z$ and $T$ for the Pauli
+$Z$ and $X$ matrices. Alice measures $Z$ at setting 1 and $T$ at setting 2, labeling
+the $+1$ result by 0 and the $-1$ result by 1. At all further settings she outputs 0.
+Bob's effect for answer 1 is selected from $0,I$ and
+\[
+ D_{s,t}=\tfrac12\big(I+\tfrac35sZ+\tfrac45tT\big),\qquad s,t\in\{-1,1\}.
+\]
+These are valid effects since $(3sZ+4tT)^2=25I$. The other effect is the
+complement. The identity $\langle\Phi^+|M\otimes D|\Phi^+\rangle=\tr(M^{\mathsf T}D)/2$
+gives $Q(0,1|1,D_{s,t})=(5+3s)/20$ and $Q(0,1|2,D_{s,t})=(5+4t)/20$.
+
+\sect{Why the mixture matters}
+The two-qubit part alone can violate a Bell inequality using very few settings.
+Its purpose here is to cross a specified facet. The classical part puts all smaller
+experiments inside their local regions, while keeping the full experiment exactly
+at the boundary before the quantum contribution is added.
+
+\newpage
+\hd{Two violations with the same margin}
+Let $\A=\{0,\ldots,A-1\}$, $\Om=\A^X$. A deterministic Alice strategy is a
+string $f\in\Om$. For an additive function $h(f)$ (a constant plus single-coordinate
+terms), write $[h]_y$ for its expectation multiplied by the indicator that Bob
+answers 1 at $y$. Explicitly replace the constant by that constant times $P_B(1|y)$
+and each $\ind[f_j=a]$ by $P(a,1|j,y)$. Write $[h]$ for the Alice marginal version.
+All functionals below are thus observable. In both cases set
+\[
+ F=[g]+\sum_{y\in\Y}[\ell_y]_y .
+\]
+For every $f$, $g(f)+\sum_y\min(0,\ell_y(f))=0$, so $F\ge0$ for all local models.
+
+\sect{3. Three or more Alice settings}
+Use the partition in [1, Sec. 7]. The line $L_i$ leaves coordinate $i$ free, fixes
+its cyclic predecessor to 1, and all other coordinates to 0. Distinct lines are
+disjoint. Otherwise the predecessor of each free index would have to be the other
+free index, impossible for $X\ge3$. Add every uncovered string as a singleton.
+The resulting cells $C$ label $X+N-XA=K$ Bob settings. For fixed coordinates
+$J_C$ with prescribed values $c_j$, take
+\[
+ g=1,\qquad \ell_C(f)=\sum_{j\in J_C}\ind[f_j\ne c_j]-1 .
+\]
+Its negative part in the minimum above is $-\ind[f\in C]$. In the experiment choose
+Bob's effects for the all-zero singleton, $L_3$ and $L_2$ as $D_{+,+},D_{+,-}$ and $I$,
+respectively. All other effects for answer 1 vanish. On these three cells the functions
+reduce to $1-\ind[f_1=0]-\ind[f_2=0]$, $1-\ind[f_1=0]-\ind[f_2=1]$ and
+$-\ind[f_1=1]$, respectively. Thus
+\[
+ F(Q)=1-\tfrac7{20}-\tfrac7{20}-\tfrac12=-\tfrac15 .
+\]
+
+\sect{4. Two Alice settings}
+Following [1, Sec. 8], use a special setting $*$ and all pairs $(i,j)$ with $i,j\ne0$.
+There are $1+(A-1)^2=K$ settings. Let $r_i=\ind[f_1=i]$, $c_j=\ind[f_2=j]$,
+$r=\sum_{i>0}r_i$ and $c=\sum_{j>0}c_j$. Put
+\[
+ g=1+(A-2)r-c,\qquad \ell_{ij}=-r_i+c_j,\qquad \ell_*=r+c-1 .
+\]
+The minima are $-r_i(1-c_j)$ and $-(1-r)(1-c)$, proving the claimed cancellation.
+Choose $D_{+,+}$ for $*$, $D_{-,+}$ for $(1,1)$, $I$ for $(1,j)$ with $j>1$, and zero
+otherwise. The two nontrivial effects each contribute $-7/20$. Hence
+\[
+ F(Q)=1+(A-2)/2-1/2-7/20-7/20-(A-2)/2=-1/5 .
+\]
+Both functionals are indispensable facets by [1, Secs. 7--9], so Section 1 applies.
+The rest of the proof gives explicit weights without using the facet theorem.
+
+\sect{Example with three binary settings for Alice}
+The five settings on Bob's side correspond to $\{001,101\}$, $\{100,110\}$,
+$\{010,011\}$, $\{000\}$ and $\{111\}$. In this order the answer-1 effects in
+$Q$ are $0,I,D_{+,-},D_{+,+},0$. The final mixture has score $-1/1285$.
+Each of the five four-setting restrictions has a local model.
+
+\newpage
+\hd{One quantum state and a model per deletion}
+\sect{5. An explicit mixing parameter}
+For each $f$ let Bob's conditional probability $h_y(f)$ of answer 1 be $1$ when
+$\ell_y(f)<0$, $0$ when $\ell_y(f)>0$, and $1/2$ on ties. Use $f$ uniformly for
+$P_0$. This gives positive weight to every minimizing deterministic strategy by
+choosing the tie answers independently. Set
+\[
+ P=\frac{32N P_0+Q}{32N+1},\qquad F(P)=-\frac{1}{5(32N+1)} .
+\]
+In each local space take $N$ orthogonal classical labels and a separate two-dimensional
+summand. The density matrix is
+\[
+ \rho=\frac{32\sum_{f\in\Om}|f,f\rangle\langle f,f|+\Ph\langle\Phi^+|}{32N+1}.
+\]
+It is positive with trace one. On classical labels Alice's effects read $f_x$ and
+Bob's answer-1 effect is diagonal with entries $h_y(f)$. On the two-dimensional
+summands use Section 2 with the choices of Sections 3 and 4. All effects are block
+diagonal, with extra outcomes zero. This realizes $P$ exactly.
+
+\sect{6. How signed weights give actual local probabilities}
+Fix any omitted setting $o$. Work in units of $1/20$ for $Q$. For a signed array
+$z$ on $\Om$, let $z_k(a)=\sum_{f:f_k=a}z(f)$
+(the signed total). Put $p_k(a)=20Q_A(a|k)$, $q_{y,k}(a)=20Q(a,1|k,y)$ and
+$m_y=20Q_B(1|y)$. We will give a single array $w$ for this deletion and one
+array $t_y$ for each retained setting with
+\[
+ w_k(a)=p_k(a),\quad (t_y)_k(a)=q_{y,k}(a),\quad
+ |w(f)|\le60,\quad |t_y(f)|\le240 .
+\]
+Also $t_y=w$ where $\ell_y<0$ and $t_y=0$ where $\ell_y>0$. Hence
+\[
+ W(f)=640+w(f)>0,\qquad U_y(f)=640h_y(f)+t_y(f)\in[0,W(f)] .
+\]
+On ties this follows from $320-240>0$ and $320+240<640-60$.
+Give $f$ probability $W(f)/(640N+20)$. Conditional on $f$, choose a full response
+function on the retained settings by independent Bernoulli draws with probabilities
+$U_y(f)/W(f)$. This gives ordinary nonnegative weights on pairs of deterministic
+strategies. For a binary response function $b$ the weight is explicitly
+\[
+ \frac{W(f)}{640N+20}
+ \prod_{\substack{y\ne o\\ b(y)=1}}\frac{U_y(f)}{W(f)}
+ \prod_{\substack{y\ne o\\ b(y)=0}}\left(1-\frac{U_y(f)}{W(f)}\right).
+\]
+The marginal identities reproduce Alice and every joint entry with
+Bob answer 1, hence also answer 0 by subtraction. This construction uses the same
+distribution of $f$ for every retained setting.
+
+\sect{7. The two-setting array $w$}
+Start with the $2\times2$ block $\left(\begin{smallmatrix}3&7\\7&3\end{smallmatrix}\right)$
+on labels $0,1$ and zeros elsewhere. If $o=(i,j)$, add 4 at $(i,j),(0,0)$ and
+subtract 4 at $(i,0),(0,j)$. For $o=*$ leave it unchanged. The margins are correct,
+$|w(f)|\le7$, and $\sum_f|w(f)|\le36$.
+
+\newpage
+\hd{Completing the deletion models}
+\sect{8. Two settings on Alice's side}
+Start $t_y$ with $w$ on $\ell_y<0$ and zero elsewhere. If $*$ is retained then
+a pair was omitted, so $w(0,0)=7$. Add $q_{*,1}(a)$ at $(a,0)$ and $q_{*,2}(a)$
+at $(0,a)$ for all $a>0$. These additions total $2+1=3$, giving the required
+total 10 and both margins. All additions are on ties.
+
+For a retained pair $y=(i,j)$, the forced row entries $(i,b)$, $b\ne j$, sum to
+$p_1(i)-w(i,j)$. This equals $q_{y,1}(i)-q_{y,2}(j)$, since both sides are 7 for
+$(1,1)$, 10 for $i=1,j>1$, and zero otherwise. The omitted-pair correction never
+changes a retained interior entry. Subtract the forced margins from the desired
+ones, calling the remainders $d_1,d_2$. We have $d_1(i)=d_2(j)$. Place this
+common value at $(i,j)$, put $d_1(a)$ at $(a,0)$ for $a\ne0,i$ and $d_2(b)$ at
+$(0,b)$ for $b\ne0,j$. Fill $(0,0)$ to reach total $m_y$. These are all ties.
+The nonzero-label margins match by construction and the zero-label margins by
+the total. Each remainder has absolute sum at most $20+36=56$, so even the
+last entry has magnitude at most $20+36+2\cdot56=168$.
+
+\sect{9. Three or more settings on Alice's side}
+Give the all-zero cell, $L_3$ and $L_2$ initial masses $7,7,10$ and every other
+cell zero. Subtract 4 from the mass of the omitted cell. The total is 20 and the
+sum of absolute masses is at most 28. Put each line's mass at its free value 0.
+For every coordinate $i$ and $a>0$, move the signed deficit in margin $p_i(a)$
+from free value 0 to $a$ on $L_i$. This changes only margin $i$ and preserves cell
+masses. The absolute sum moved on each line is at most $20+28=48$.
+Every initial cell mass has magnitude at most 10, hence $|w(f)|\le58$.
+
+For retained $C$, put $t_C=w$ in $C$ and zero elsewhere initially. For each
+fixed $j$ and $a\ne c_j$, add $q_{C,j}(a)$ at the string with just this mismatch
+and free value 0 if applicable. These ties give all fixed-coordinate margins because
+the total added is $m_C$ minus the cell mass. Indeed, for retained $C$, Section 3 gives
+\[
+ \sum_{f\in C} w(f)=-20[\ell_C]_C(Q)=m_C-\sum_{j\in J_C}\sum_{a\ne c_j}q_{C,j}(a).
+\]
+
+For a line $L_i$, choose any one of these mismatch patterns. At this pattern move
+$q_{C,i}(a)-w(f_a)$ from free value 0 to $a$ for each $a>0$, where $f_a$ is
+the string in $C$ with free value $a$. This fixes the free margin without changing
+the others. The absolute sum moved is at most $20+48=68$, so the tie entries have
+magnitude at most 88. This completes the proof. \hfill$\square$
+
+\sect{Verification and source}
+The companion script checks the quantum probabilities and local decompositions
+using exact arithmetic for twelve examples. The argument above holds for all
+parameters independently of the computations.
+
+{\small\raggedright [1] E. Zambrini Cruzeiro and N. Gisin, \emph{How many settings can a tight Bell
+inequality require?}\\ arXiv:2611.37893v1 (2026), Sections 7--11.\par}
+\end{document}

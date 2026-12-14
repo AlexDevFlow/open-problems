@@ -1,0 +1,4 @@
+removed=0 add<=4 min_rank=0 subsets=1 searched=1 nodes=37 counts: 0 0 0 1 0 0 0 0 0 0 0 0
+removed=1 add<=5 min_rank=0 subsets=40 searched=40 nodes=2776 counts: 0 0 0 0 40 0 0 0 0 0 0 0
+removed=2 add<=6 min_rank=0 subsets=780 searched=780 nodes=193741 counts: 0 0 0 1 40 739 0 0 0 0 0 0
+removed=3 add<=7 min_rank=0 subsets=9880 searched=9880 nodes=13368535 counts: 0 0 0 0 71 1514 8295 0 0 0 0 0

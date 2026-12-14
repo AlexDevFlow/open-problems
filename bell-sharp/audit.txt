@@ -1,0 +1,12 @@
+PASS X=2 A=2 B=2  K=2  F=-1/645  all 2 deletions
+PASS X=2 A=3 B=4  K=5  F=-1/1445  all 5 deletions
+PASS X=2 A=5 B=2  K=17  F=-1/4005  all 17 deletions
+PASS X=2 A=8 B=7  K=50  F=-1/10245  all 50 deletions
+PASS X=3 A=2 B=2  K=5  F=-1/1285  all 5 deletions
+PASS X=3 A=3 B=3  K=21  F=-1/4325  all 21 deletions
+PASS X=3 A=4 B=2  K=55  F=-1/10245  all 55 deletions
+PASS X=4 A=2 B=3  K=12  F=-1/2565  all 12 deletions
+PASS X=4 A=3 B=2  K=73  F=-1/12965  all 73 deletions
+PASS X=5 A=2 B=2  K=27  F=-1/5125  all 27 deletions
+PASS X=6 A=2 B=2  K=58  F=-1/10245  all 58 deletions
+PASS X=7 A=2 B=2  K=121  F=-1/20485  all 121 deletions
