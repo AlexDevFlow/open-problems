@@ -1,0 +1,10 @@
+PASS four free-boundary reference counts
+PASS full column matrix for height 4
+PASS periodic square 4 11208
+PASS full column matrix for height 6
+PASS periodic square 6 1245921312
+PASS full column matrix for height 8
+Independent lower 0.58170036637956956596026848275219016216244961368575064868263255960797895
+Independent upper 0.581700366379569565962366159333864459967153798402577424100924705916669983
+PASS second enclosure lies in claim and confirms 20 places
+Narrowing factor floor: 1487272380589

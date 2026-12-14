@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=27mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,lmodern,booktabs}
+\usepackage[T1]{fontenc}
+\definecolor{blue}{HTML}{075D65}
+\definecolor{ink}{HTML}{15273B}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{blue}#1}\par\smallskip}
+\newcommand{\hd}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\hh}{h_{\rm hc}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\color{ink}
+\hd{Twenty decimal places for the monomer-dimer\\entropy of the honeycomb lattice}
+For unit monomer and dimer activities, the entropy per vertex in natural logarithms
+lies in the following closed interval with exact rational endpoints.
+\[
+\color{blue}\boxed{\quad 0.5817003663795695659602684\ \le\ \hh\ \le\
+0.5817003663795695659623662\quad}
+\]
+The width is $2.0978\times10^{-21}$. Both ends round to $0.58170036637956956596$
+at 20 decimal places. The result is a two-sided bound. A closed form remains unknown.
+
+\sect{1. The counting problem}
+Place a vertex at each site of an $a$ by $b$ rectangular grid with zero-based indices.
+Join horizontal neighbors. Join $(i,j)$ to $(i+1,j)$ if $i+j$ is even. This draws
+the honeycomb lattice as a brick wall. A dimer occupies an edge and its endpoints.
+A monomer occupies a remaining vertex. A configuration is a matching, including
+the empty matching. If $M(a,b)$ counts them, the target is
+\[
+ \hh=\lim_{a,b\to\infty}\frac{\log M(a,b)}{ab}.
+\]
+\vspace*{29mm}
+
+{\small\itshape The same lattice with two possible cuts. A state records the occupied edges crossing a cut.
+The row cut yields a spectral inequality and the column cut makes it computable.}
+
+\sect{2. Comparison with previous values}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Value & Precision statement\\
+\midrule
+Ab\'ert, Csikv\'ari and Hubai [1] & $0.58170036638$ & proved error $\le 1.56\times10^{-9}$\\
+Li, Liu and Wang [2] & $0.581700366379569$ & estimated error $10^{-15}$\\
+This calculation & $0.58170036637956956596$ & proved rounding to 20 places\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new interval is more than $1.48\times10^{12}$ times narrower than the interval
+from [1]. It agrees with the tensor-network estimate within the uncertainty
+reported in [2]. The comparison uses the bounds cited by the problem catalogue [3].
+
+\sect{3. Periodic boundary conditions}
+Let $Z_{m,L}$ count matchings on the torus obtained from $2m$ rows and $L$ columns,
+with $m\ge2$ and even $L\ge4$. Adding an edge
+at most doubles the count, since erasing it injects matchings using it into those
+avoiding it. We add at most $2m+L/2$ edges, so the periodic and free entropies
+have the same limit when both lengths tend to infinity.
+
+\newpage
+\hd{Two ways to count the same torus}
+\sect{4. Row transfer gives the inequalities}
+At a seam between consecutive rows the occupied vertical edges form a subset
+of the $L/2$ available columns of one parity. Their parity alternates at successive
+seams. Define $R_L$ with row index a subset of odd columns and column index
+a subset of even columns. Its entry counts matchings on the horizontal cycle
+after deleting the vertices in both subsets. The next row has the opposite
+parities, so its transfer is the transpose. Summing over all the periodic seam
+states counts every matching once. Thus
+\[
+ Z_{m,L}=\tr\big((R_L R_L^{\mathsf T})^m\big)=\sum_i \lambda_i^m,
+ \qquad \lambda_i\ge0 .
+\]
+Write $\lambda=\max_i\lambda_i>0$. The sum contains $2^{L/2}$ terms. In particular
+\[
+ 0\le \frac{\log Z_{m,L}}{2mL}-\frac{\log\lambda}{2L}
+ \le \frac{\log 2}{4m}.
+\]
+Setting $m=L/2$ here shows that $\log\lambda/(2L)\to\hh$ along even $L$, by
+Section 3. We can now hold $m\ge3$ fixed and use
+\[
+ \frac{Z_{m,L}}{Z_{m-1,L}}\le\lambda\le Z_{m,L}^{1/m}.
+ \tag{1}
+\]
+The lower inequality follows by bounding each $\lambda_i^m$ by
+$\lambda\lambda_i^{m-1}$, the upper one by keeping just a largest term.
+
+\sect{5. Column transfer gives the numbers}
+A column state is a $2m$-bit mask of occupied horizontal edges. Consider a
+vertical pair of vertices in that column. Its incoming and outgoing masks
+must be disjoint. If both are empty, we may include or omit the vertical edge.
+Every other disjoint pair gives one choice. In order $00,01,10,11$, this gives
+\[
+ D=\begin{pmatrix}2&1&1&1\\1&0&1&0\\1&1&0&0\\1&0&0&0\end{pmatrix},
+ \qquad M=D^{\otimes m},\qquad M'=SMS^{-1},
+\]
+where $S$ rotates the bit mask by one position. The matrices $M,M'$ apply to
+alternate columns. Let $T_m=SM$ and $r_m=\rho(T_m)$. Since $S^2$ commutes
+with both column matrices, $T_m^2=M'M S^2$. For $2m$ dividing $L$ we have
+$\tr(T_m^L)=\tr((M'M)^{L/2})=Z_{m,L}$.
+
+Every entry of $T_m^2$ is positive via the empty intermediate mask. Hence the
+Perron root strictly dominates in modulus, giving $L^{-1}\log Z_{m,L}\to\log r_m$
+along those multiples. Take $L$ divisible by both $2m$ and $2(m-1)$ and apply
+(1) after taking logarithms and dividing by $2L$. This proves
+\[
+ \color{blue}\boxed{\quad
+ \frac{\log r_m-\log r_{m-1}}2\le\hh\le\frac{\log r_m}{2m}.\quad}
+ \tag{2}
+\]
+There is no assumption about the speed of convergence with strip height.
+
+\newpage
+\hd{Exact arithmetic and independent checks}
+\sect{6. A certificate for the two spectral radii}
+We use $m=12$ in (2). For each of the two matrices the program builds a positive
+integer test vector $v$ by 40 rescaled power steps. It then computes a fresh product
+$a=T_m v$ without rescaling and examines every component. If $\alpha v\le a\le\beta v$,
+multiplication by a positive left Perron vector gives $\alpha\le r_m\le\beta$.
+Thus test-vector rounding has no bearing on the proof.
+\[
+ b_i=\left\lfloor\frac{2^{100}a_i}{v_i}\right\rfloor,\quad
+ \alpha=2^{-100}\min_i b_i,\quad\beta=2^{-100}(1+\max_i b_i).
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Height & States & Endpoint & Integer numerator over $2^{100}$\\
+\midrule
+22 & 4,194,304 & Lower & \texttt{457976580048548066718940182729763707}\\
+   &           & Upper & \texttt{457976580048548066718940186929701757}\\
+24 & 16,777,216 & Lower & \texttt{1465891370279002382430247134020073994}\\
+   &            & Upper & \texttt{1465891370279002382430247220499943462}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program applies $D$ along each base-four digit of the state index, one digit
+at a time. Input integers are split into three base-$2^{35}$ limbs. Since the largest
+row sum of $D$ is five, intermediate limb values even with carries are strictly below
+$5^{12}2^{35}<2^{64}$. The final divisions use arbitrary-precision integers.
+
+\sect{7. Bounding the logarithms}
+For $x=2^k u$, $1\le u<2$, evaluate $k\log 2+\log u$. With $t=(u-1)/(u+1)$,
+use the following rational enclosure, also valid at $u=2$.
+\[
+ 0\le \log u-2\sum_{j=0}^{35}\frac{t^{2j+1}}{2j+1}
+ \le \frac{2t^{73}}{73(1-t^2)} .
+\]
+This follows by bounding the omitted positive terms by a geometric series.
+For the lower bound in (2) subtract the upper logarithm for height 22 from the
+lower logarithm for height 24. Round both final endpoints outwards.
+
+\sect{8. Reproduction}
+Run \texttt{python3 -I certificate/run.py} with NumPy. A separate C++ implementation
+uses a different initial vector, opposite rotation, 128-bit arithmetic and 44 rescaling
+steps. The interval on page 1 includes both enclosures. Direct vertex deletion also
+agrees with the transfer traces on the $4\times4$ and $6\times6$ tori.
+
+{\small\raggedright
+[1] M. Ab\'ert, P. Csikv\'ari and T. Hubai, \emph{Matching measure, Benjamini-Schramm convergence
+and the monomer-dimer free energy}, Table 1, arXiv:1405.6740 (2015).\\
+{}[2] D.-Z. Li, J. Liu and X. Wang, \emph{Tensor network investigation of the monomer-dimer model
+on the honeycomb lattice}, Table 2, arXiv:2609.07899 (2026).\\
+{}[3] Left to Solve, \emph{Monomer-dimer entropy of the honeycomb lattice}, December 2026.\par}
+\end{document}
