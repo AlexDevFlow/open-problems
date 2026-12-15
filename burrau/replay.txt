@@ -1,0 +1,7 @@
+Center of mass, momentum, angular momentum and energy checks passed.
+Terminal comparisons passed at T = 17044681878009/274877906944
+R^2 [ 7785378525 , 7785378526 ] / 10^8
+r^2 [ 114438372 , 114438373 ] / 10^8
+X dot U [ 2402134102 , 2402134103 ] / 10^8
+J [ -33572123 , -33572122 ] / 10^8
+{"interval":["1","1"]}

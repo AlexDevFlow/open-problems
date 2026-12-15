@@ -1,0 +1,28 @@
+508140 [(0, 1), (1, 2), (2, 7), (3, 23), (4, 75), (5, 221), (6, 625), (7, 1626), (8, 3860), (9, 8249), (10, 15802), (11, 26944), (12, 40861), (13, 55041), (14, 65812), (15, 69842), (16, 65812), (17, 55041), (18, 40861), (19, 26944), (20, 15802), (21, 8249), (22, 3860), (23, 1626), (24, 625), (25, 221), (26, 75), (27, 23), (28, 7), (29, 2), (30, 1)] 134174099561
+Validated 508140 orbits covering 1073741824 labelled inputs.
+graphs 508140 colours 67087049781 upper 0 lower 0
+graphs=2 colourings_up_to_swap=6 coefficients=24 raw_nonnegative=24 shifted_failures=0
+labelled representatives 4 / 4 complete
+nonnegative after x = 1+y
+graphs=6 colourings_up_to_swap=72 coefficients=288 raw_nonnegative=288 shifted_failures=0
+labelled representatives 38 / 38 complete
+nonnegative after x = 1+y
+graphs=21 colourings_up_to_swap=1544 coefficients=2520 raw_nonnegative=2520 shifted_failures=0
+labelled representatives 728 / 728 complete
+nonnegative after x = 1+y
+graphs=112 colourings_up_to_swap=69056 coefficients=26880 raw_nonnegative=26880 shifted_failures=0
+labelled representatives 26704 / 26704 complete
+nonnegative after x = 1+y
+graphs=853 colourings_up_to_swap=6170144 coefficients=358260 raw_nonnegative=358260 shifted_failures=0
+labelled representatives 1866256 / 1866256 complete
+nonnegative after x = 1+y
+graphs=11117 colourings_up_to_swap=1241786944 coefficients=7470624 raw_nonnegative=7470624 shifted_failures=0
+labelled representatives 251548592 / 251548592 complete
+nonnegative after x = 1+y
+(0, 1, 2, 3) (4, 5, 2, 3) 60 exact rational direct gluing checks, positive crossing mass in 37
+(0, 2, 2, 3) (4, 5, 2, 3) 60 exact rational direct gluing checks, positive crossing mass in 46
+(0, 2, 2, 3) (4, 3, 2, 3) 60 exact rational direct gluing checks, positive crossing mass in 59
+(0, 2, 2, 3) (4, 2, 2, 3) 60 exact rational direct gluing checks, positive crossing mass in 58
+Witness, signed counts at rank sum 11 440 480
+Half-sum in x [0, 0, 0, 0, 0, 0, 0, 1, 10, 31, 22, -20, 16, 0, 0]
+Half-sum in x-1 [60, 558, 2363, 6059, 10581, 13463, 13055, 9909, 5899, 2671, 858, 172, 16, 0, 0]

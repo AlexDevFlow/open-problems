@@ -1,0 +1,31 @@
+regular row upper bound 806585435000/1224868329111 < 3293/5000
+kernel minimum exceeds 3293/5000 by exact cube comparison
+second moment bound 7/12 centroid coefficient 43/48
+energy coefficient 50047/331776 margin over centroid/6 511/331776
+PASS for rational comparisons only
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Heptagon.seven_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.seven_body (m θ : Fin 7 → ℝ) (μ : ℝ) (pos : ∀ (i : Fin 7), 0 < m i)
+  (rangeθ : ∀ (i : Fin 7), 0 ≤ θ i ∧ θ i < 2 * π) (distinct : Function.Injective θ) (cx : ∑ i, m i * cos (θ i) = 0)
+  (cy : ∑ i, m i * sin (θ i) = 0)
+  (fx :
+    ∀ (i : Fin 7),
+      ∑ j ∈ univ.erase i,
+          m j * (cos (θ j) - cos (θ i)) / √((cos (θ j) - cos (θ i)) ^ 2 + (sin (θ j) - sin (θ i)) ^ 2) ^ 3 =
+        -μ * cos (θ i))
+  (fy :
+    ∀ (i : Fin 7),
+      ∑ j ∈ univ.erase i,
+          m j * (sin (θ j) - sin (θ i)) / √((cos (θ j) - cos (θ i)) ^ 2 + (sin (θ j) - sin (θ i)) ^ 2) ^ 3 =
+        -μ * sin (θ i)) :
+  (∀ (i j : Fin 7), m i = m j) ∧ ∃ σ α, ∀ (i : Fin 7), θ (σ i) = α + ↑↑i * (2 * π / 7)
+'Heptagon.seven_cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.seven_cartesian (m x y : Fin 7 → ℝ) (μ : ℝ) (pos : ∀ (i : Fin 7), 0 < m i)
+  (circle : ∀ (i : Fin 7), x i ^ 2 + y i ^ 2 = 1) (distinct : Function.Injective fun i => (x i, y i))
+  (cx : ∑ i, m i * x i = 0) (cy : ∑ i, m i * y i = 0)
+  (fx : ∀ (i : Fin 7), ∑ j ∈ univ.erase i, m j * (x j - x i) / √((x j - x i) ^ 2 + (y j - y i) ^ 2) ^ 3 = -μ * x i)
+  (fy : ∀ (i : Fin 7), ∑ j ∈ univ.erase i, m j * (y j - y i) / √((x j - x i) ^ 2 + (y j - y i) ^ 2) ^ 3 = -μ * y i) :
+  (∀ (i j : Fin 7), m i = m j) ∧
+    ∃ σ α, ∀ (i : Fin 7), x (σ i) = cos (α + ↑↑i * (2 * π / 7)) ∧ y (σ i) = sin (α + ↑↑i * (2 * π / 7))
+replaying Heptagon
+PASS. Heptagon.seven_body and Heptagon.seven_cartesian compiled and replayed from the combined source.

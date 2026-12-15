@@ -1,0 +1,5 @@
+regular row upper bound 806585435000/1224868329111 < 3293/5000
+kernel minimum exceeds 3293/5000 by exact cube comparison
+second moment bound 7/12 centroid coefficient 43/48
+energy coefficient 50047/331776 margin over centroid/6 511/331776
+PASS for rational comparisons only

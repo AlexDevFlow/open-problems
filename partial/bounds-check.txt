@@ -1,0 +1,27 @@
+Python 3.12.13 NumPy 2.2.6
+animals/polycubes ['6.92311307', '9.3835'] passed in 0.0 seconds
+animals/polyhexes ['4.93028961', '5.9047'] passed in 0.0 seconds
+animals/polyiamonds ['2.86307360', '3.58'] passed in 1.2 seconds
+charge ['1/2', '91102823/100000000'] passed in 4.6 seconds
+contact ['783/500', '1.942'] passed in 8.1 seconds
+oriented ['6387/10000', '2/3'] passed in 15.1 seconds
+cubic/bond ['0.2229', '0.3472964'] passed in 1.1 seconds
+cubic/site ['0.26', '0.5'] passed in 0.4 seconds
+polycubes matched totals, eligible and irreducibles through 7
+  n = 19 target 6.92311307 excess in parts per billion (floor) 1
+  n = 22 target 7.06747489 excess in parts per billion (floor) 9
+polyhexes matched totals, eligible and irreducibles through 8
+  n = 46 target 4.93028961 excess in parts per billion (floor) 6
+polyiamonds matched totals, eligible and irreducibles through 10
+  n = 75 target 2.86307360 excess in parts per billion (floor) 89
+bond 50451 11 4991 49 different weights
+site 18442 9 16956 4 different weights
+checked every strip of width 1
+checked every strip of width 2
+checked every strip of width 3
+checked every strip of width 4
+checked every strip of width 5
+Vectorized iteration and maximum 305 -496835
+Scalar integer verification passed on 1048576 states
+Laplacian upper sum: -2177359269224451754748509028796
+PASS: eight partial-bound calculations and five auxiliary checks.

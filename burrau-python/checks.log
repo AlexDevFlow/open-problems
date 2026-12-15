@@ -1,0 +1,15 @@
+Center of mass, momentum, angular momentum and energy checks passed.
+Terminal comparisons passed at T = 17044681878009/274877906944
+R^2 [ 7785378525 , 7785378526 ] / 10^8
+r^2 [ 114438372 , 114438373 ] / 10^8
+X dot U [ 2402134102 , 2402134103 ] / 10^8
+J [ -33572123 , -33572122 ] / 10^8
+Rejected time
+Rejected position radius
+Rejected velocity radius
+Rejected radial direction
+Rejected orbital handedness
+Rejected missing body
+100 integer polynomial product and tail checks passed.
+Transport endpoints and full residual independently checked for 12, 24 and 36 columns.
+All 12 final coordinate intervals overlap the C++ result at the same exact tick.
